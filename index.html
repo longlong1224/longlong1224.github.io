@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面包的资料库 · 免费资料分享站</title>
+<meta name="description" content="一个用心整理的学习资料、办公模板、剪辑素材分享站，全部免费获取。">
+<style>
+  :root{
+    --primary:#5b5bd6;
+    --primary-2:#7c6cf0;
+    --accent:#ff7a59;
+    --ink:#1f2333;
+    --muted:#6b7085;
+    --line:#ececf4;
+    --bg:#f7f8fc;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(40,44,80,.08);
+    --shadow-hover:0 18px 44px rgba(91,91,214,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* 顶部导航 */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.5px}
+  .brand .logo{
+    width:38px;height:38px;border-radius:11px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    box-shadow:0 6px 14px rgba(91,91,214,.35);
+  }
+  .brand .logo svg{width:22px;height:22px}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted);font-weight:500}
+  .nav-links a:hover{color:var(--primary)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* Hero 介绍区 */
+  .hero{
+    background:linear-gradient(135deg,#5b5bd6 0%,#7c6cf0 55%,#9a7cf5 100%);
+    color:#fff;padding:78px 0 96px;position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);
+  }
+  .hero::before{width:340px;height:340px;top:-130px;right:-80px}
+  .hero::after{width:220px;height:220px;bottom:-120px;left:-60px}
+  .hero .wrap{position:relative;z-index:2;display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+  .hero-text{flex:1;min-width:280px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;
+    font-size:13px;font-weight:600;margin-bottom:20px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:#7dffb2;box-shadow:0 0 0 4px rgba(125,255,178,.25)}
+  .hero h1{font-size:44px;line-height:1.25;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+  .hero h1 .hi{color:#ffe08a}
+  .hero .role{font-size:17px;opacity:.9;font-weight:500;margin-bottom:20px}
+  .hero p.desc{font-size:15px;opacity:.88;max-width:520px;line-height:1.9}
+  .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;
+    font-size:15px;font-weight:700;cursor:pointer;transition:.25s;
+  }
+  .btn-white{background:#fff;color:var(--primary)}
+  .btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.15)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.24);transform:translateY(-3px)}
+  .btn svg{width:18px;height:18px}
+
+  /* 头像占位 */
+  .avatar-box{flex:0 0 200px;display:flex;justify-content:center}
+  .avatar{
+    width:184px;height:184px;border-radius:50%;
+    background:rgba(255,255,255,.16);border:4px solid rgba(255,255,255,.45);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,.2);overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:none}
+  .avatar .ph{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85}
+  .avatar .ph svg{width:64px;height:64px}
+  .avatar .ph span{font-size:13px;font-weight:600}
+  .avatar.has-img img{display:block}
+  .avatar.has-img .ph{display:none}
+
+  /* 统计条 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:3;padding-bottom:20px}
+  .stat{
+    background:var(--card);border-radius:16px;padding:22px 18px;text-align:center;box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .stat .num{font-size:28px;font-weight:800;color:var(--primary);line-height:1.2}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:4px}
+
+  /* 通用区块 */
+  section{padding:64px 0}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head .kicker{color:var(--primary);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  .sec-head h2{font-size:32px;font-weight:800;margin:8px 0 12px}
+  .sec-head p{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto}
+
+  /* 资料卡片 */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:transparent}
+  .card .thumb{height:132px;display:flex;align-items:center;justify-content:center;position:relative;color:#fff}
+  .card .thumb svg{width:52px;height:52px;opacity:.95}
+  .card .thumb .cnt{
+    position:absolute;top:12px;right:12px;background:rgba(0,0,0,.25);
+    padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;backdrop-filter:blur(4px);
+  }
+  .c1 .thumb{background:linear-gradient(135deg,#5b5bd6,#8b7cf0)}
+  .c2 .thumb{background:linear-gradient(135deg,#ff7a59,#ffac6b)}
+  .c3 .thumb{background:linear-gradient(135deg,#2eb9a8,#6fe0c0)}
+  .c4 .thumb{background:linear-gradient(135deg,#f5a623,#f7d06b)}
+  .c5 .thumb{background:linear-gradient(135deg,#3d8bfd,#7bb6ff)}
+  .c6 .thumb{background:linear-gradient(135deg,#e0508f,#f58ab5)}
+  .card .body{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column}
+  .card .tag{
+    display:inline-block;font-size:11px;font-weight:700;color:var(--primary);
+    background:#eef0ff;padding:3px 10px;border-radius:6px;align-self:flex-start;margin-bottom:10px;
+  }
+  .card h3{font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.4}
+  .card p{font-size:13px;color:var(--muted);line-height:1.7;flex:1}
+  .card .get{
+    margin-top:16px;display:flex;align-items:center;justify-content:space-between;
+    padding:11px 16px;border-radius:10px;background:var(--primary);color:#fff;
+    font-size:14px;font-weight:700;transition:.2s;
+  }
+  .card .get:hover{background:#4a4ac4}
+  .card .get svg{width:16px;height:16px}
+
+  /* 图片展示区 */
+  .gallery{background:#eef0f8}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:700px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+  .pic{
+    aspect-ratio:1;border-radius:16px;overflow:hidden;position:relative;
+    background:linear-gradient(135deg,#dfe3f5,#eef0fa);border:2px dashed #c3c9e8;
+    display:flex;align-items:center;justify-content:center;color:#9aa0c4;
+    transition:.3s;
+  }
+  .pic img{width:100%;height:100%;object-fit:cover;display:none}
+  .pic.has-img img{display:block}
+  .pic.has-img .pic-ph{display:none}
+  .pic.has-img{border-style:solid;border-color:var(--line)}
+  .pic-ph{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:14px}
+  .pic-ph svg{width:40px;height:40px}
+  .pic-ph span{font-size:12px;font-weight:600;line-height:1.5}
+  .pic-ph small{font-size:11px;opacity:.8}
+
+  /* 说明区 */
+  .note{background:var(--card);margin:0 auto;border-radius:20px;padding:36px 40px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .note h3{font-size:20px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .note h3 svg{width:24px;height:24px;color:var(--primary)}
+  .note ol{padding-left:20px;color:var(--muted);font-size:15px}
+  .note li{margin:10px 0;padding-left:4px}
+  .note li b{color:var(--ink)}
+
+  /* 页脚 */
+  footer{background:var(--ink);color:#c7cbd8;padding:44px 0 30px;text-align:center}
+  footer .f-logo{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-size:18px;font-weight:800;margin-bottom:10px}
+  footer .f-logo .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center}
+  footer .f-logo svg{width:20px;height:20px}
+  footer p{font-size:13px;opacity:.7}
+  footer .f-line{border-top:1px solid rgba(255,255,255,.1);margin-top:22px;padding-top:20px;font-size:12px;opacity:.5}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      面包的资料库
+    </div>
+    <nav class="nav-links">
+      <a href="#resources">资料资源</a>
+      <a href="#gallery">图片展示</a>
+      <a href="#about">关于我</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="badge"><span class="dot"></span>持续更新 · 免费分享</span>
+      <h1>你好，我是<span class="hi">面包</span><br>一个资料分享博主</h1>
+      <div class="role">专注整理学习资料 · 办公模板 · 剪辑素材</div>
+      <p class="desc">这里收藏了我精心挑选的各类实用资料和素材，全部免费分享给需要的人。希望这些整理好的资源，能帮你省下到处寻找的时间。</p>
+      <div class="hero-actions">
+        <a href="#resources" class="btn btn-white">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          浏览全部资料
+        </a>
+        <a href="#about" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          了解更多
+        </a>
+      </div>
+    </div>
+    <div class="avatar-box">
+      <div class="avatar" id="avatar">
+        <img src="images/avatar.jpg" alt="面包">
+        <div class="ph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>放个人头像</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num">6<span style="font-size:16px">+</span></div><div class="lab">精选资料合集</div></div>
+    <div class="stat"><div class="num">免费</div><div class="lab">全部资源获取</div></div>
+    <div class="stat"><div class="num">每日</div><div class="lab">持续更新整理</div></div>
+    <div class="stat"><div class="num">用心</div><div class="lab">分类清晰好找</div></div>
+  </div>
+</div>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Resources</div>
+      <h2>精选资料资源</h2>
+      <p>点击卡片下方的按钮，即可跳转到网盘获取资料，全部免费。</p>
+    </div>
+    <div class="grid">
+
+      <div class="card c1">
+        <div class="thumb"><span class="cnt">合集</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <div class="body">
+          <span class="tag">学习提升</span>
+          <h3>天涯论坛神贴 5000+ 篇</h3>
+          <p>多年沉淀的经典神贴合集，内容丰富，适合深度阅读与开阔眼界。</p>
+          <a class="get" href="https://pan.quark.cn/s/9b830e961735" target="_blank" rel="noopener">免费获取<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="card c2">
+        <div class="thumb"><span class="cnt">实战</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="body">
+          <span class="tag">AI 编程</span>
+          <h3>Codex 实操落地教程</h3>
+          <p>用 AI 编程一个人跑通公司业务，从入门到实战的完整落地案例。</p>
+          <a class="get" href="https://pan.quark.cn/s/e98174133fad" target="_blank" rel="noopener">免费获取<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="card c3">
+        <div class="thumb"><span class="cnt">精选</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="body">
+          <span class="tag">升学就业</span>
+          <h3>张雪峰手把手报志愿</h3>
+          <p>电子版填报指南，帮你科学选专业、选学校，少走弯路。</p>
+          <a class="get" href="https://pan.quark.cn/s/20c516d60231" target="_blank" rel="noopener">免费获取<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="card c4">
+        <div class="thumb"><span class="cnt">语言</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="body">
+          <span class="tag">语言学习</span>
+          <h3>英文学习资料合集</h3>
+          <p>系统化的英语学习资源，词汇、语法、阅读全面提升。</p>
+          <a class="get" href="https://pan.quark.cn/s/2212296abc5f" target="_blank" rel="noopener">免费获取<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="card c5">
+        <div class="thumb"><span class="cnt">1500套</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 8 16 12 10 16"/></svg></div>
+        <div class="body">
+          <span class="tag">视频剪辑</span>
+          <h3>剪映模板 1500 套合集</h3>
+          <p>含预览图的热门剪映模板，卡点、转场、滤镜一站式搞定。</p>
+          <a class="get" href="https://pan.quark.cn/s/976cd526bb77" target="_blank" rel="noopener">免费获取<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="card c6">
+        <div class="thumb"><span class="cnt">5000+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <div class="body">
+          <span class="tag">设计素材</span>
+          <h3>5000+ 动物免抠 PNG 素材</h3>
+          <p>高清透明背景动物素材，做图、剪辑、海报都能用得上。</p>
+          <a class="get" href="https://pan.quark.cn/s/a92a144a69bc" target="_blank" rel="noopener">免费获取<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Gallery</div>
+      <h2>图片展示区</h2>
+      <p>这里预留了图片位置（头像 + 6 张展示图）。把你喜欢的商品图或照片放进 images 文件夹即可自动显示。</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="pic" id="pic1"><img src="images/pic1.jpg" alt="展示图1"><div class="pic-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>展示图 1</span><small>images/pic1.jpg</small></div></div>
+      <div class="pic" id="pic2"><img src="images/pic2.jpg" alt="展示图2"><div class="pic-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>展示图 2</span><small>images/pic2.jpg</small></div></div>
+      <div class="pic" id="pic3"><img src="images/pic3.jpg" alt="展示图3"><div class="pic-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>展示图 3</span><small>images/pic3.jpg</small></div></div>
+      <div class="pic" id="pic4"><img src="images/pic4.jpg" alt="展示图4"><div class="pic-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>展示图 4</span><small>images/pic4.jpg</small></div></div>
+      <div class="pic" id="pic5"><img src="images/pic5.jpg" alt="展示图5"><div class="pic-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>展示图 5</span><small>images/pic5.jpg</small></div></div>
+      <div class="pic" id="pic6"><img src="images/pic6.jpg" alt="展示图6"><div class="pic-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>展示图 6</span><small>images/pic6.jpg</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="note">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>关于我 & 使用说明</h3>
+      <ol>
+        <li><b>我是谁：</b>一个热爱整理和分享的资料博主「面包」，把散落各处的优质资料分类整理，免费分享给大家。</li>
+        <li><b>如何获取资料：</b>点击上方任意资料卡片的「免费获取」按钮，会跳转到夸克网盘页面，转存后即可下载。</li>
+        <li><b>关于图片：</b>展示区的图片可以替换成你自己的。把图片按 <b>avatar.jpg、pic1.jpg ~ pic6.jpg</b> 命名，放进 <b>images</b> 文件夹覆盖即可，网页会自动显示。</li>
+        <li><b>持续更新：</b>站点会不定期更新更多优质资料，欢迎收藏本页面，方便下次再来。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      面包的资料库
+    </div>
+    <p>用心整理 · 免费分享 · 让好资料不再难找</p>
+    <div class="f-line">© 2026 面包的资料库 · 本站资源仅供学习交流使用</div>
+  </div>
+</footer>
+
+<script>
+  // 图片加载成功后自动切换占位状态
+  document.querySelectorAll('.pic img, .avatar img').forEach(function(img){
+    function show(){ if(img.naturalWidth>0){ img.parentElement.classList.add('has-img'); } }
+    if(img.complete){ show(); } else { img.addEventListener('load', show); }
+    img.addEventListener('error', function(){ img.parentElement.classList.remove('has-img'); });
+  });
+</script>
+</body>
+</html>
